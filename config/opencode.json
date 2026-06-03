@@ -1,0 +1,184 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "elia",
+  "plugin": [
+    "oh-my-openagent@latest"
+  ],
+  "permission": {
+    "skill": {
+      "*": "allow"
+    }
+  },
+  "mcp": {
+    "tradingview": {
+      "type": "local",
+      "command": [
+        "node",
+        "/home/tmsss/tradingview-mcp-jackson/src/server.js"
+      ],
+      "description": "TradingView chart automation — read indicators, OHLCV, Pine Script, alerts, watchlist"
+    },
+    "ssh-mcp-server-trading-markov": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@fangjunjie/ssh-mcp-server",
+        "--host",
+        "<YOUR_SERVER_IP>",
+        "--port",
+        "22",
+        "--username",
+        "<YOUR_SSH_USER>",
+        "--password",
+        "<YOUR_SSH_PASSWORD>"
+      ],
+      "description": "SSH access to VPS server (required for trading infrastructure)"
+    },
+    "github": {
+      "type": "local",
+      "command": [
+        "/home/tmsss/github-mcp-server",
+        "stdio"
+      ],
+      "description": "GitHub API — issues, PRs, repos, code search"
+    },
+    "scraper": {
+      "type": "local",
+      "command": [
+        "python3",
+        "/home/tmsss/Documents/Scrapper/Scrapper-content-multimedia/backend/mcp_server.py"
+      ],
+      "environment": {
+        "BACKEND_URL": "http://localhost:8000"
+      },
+      "description": "Multi-platform video scraper (TikTok, YouTube, Instagram, Twitter) with AI scoring"
+    },
+    "gdelt": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@anysiteio/gdelt-mcp-server"
+      ],
+      "description": "GDELT Project news monitoring — real-time global news, geo-search, sentiment analysis"
+    },
+    "google-flow-browser": {
+      "type": "local",
+      "command": [
+        "/home/tmsss/mcps/google-flow-browser/start-flow-mcp.sh"
+      ],
+      "description": "Google Flow (Lumiere/Veo) browser automation — image & video generation with characters"
+    },
+    "agent-browser": {
+      "type": "local",
+      "command": [
+        "node",
+        "/home/tmsss/Documents/MCP/McpServers-main/agent-browser/agent-browser-local/index.js"
+      ],
+      "description": "Browser automation agent — navigate, click, extract, screenshot"
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "description": "Chrome DevTools protocol — console, network, performance, a11y audits, snapshots"
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp/oauth",
+      "enabled": true,
+      "description": "Latest library/framework docs via OAuth (React, Next.js, Prisma, etc.)"
+    },
+    "@21st-dev/magic": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@21st-dev/magic@latest"
+      ],
+      "environment": {
+        "API_KEY": "<YOUR_21ST_DEV_API_KEY>"
+      },
+      "description": "21st.dev UI component library — search, generate, refine premium React/Tailwind components"
+    },
+    "sentry": {
+      "type": "remote",
+      "url": "https://mcp.sentry.dev/mcp",
+      "oauth": {},
+      "description": "Sentry error tracking & performance monitoring — issues, events, traces, replays"
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "playwright-mcp"
+      ],
+      "description": "Playwright browser automation — testing, scraping, screenshots"
+    },
+    "lighthouse": {
+      "type": "local",
+      "command": [
+        "lighthouse-mcp-server"
+      ],
+      "description": "Google Lighthouse audits — performance, accessibility, SEO, PWA"
+    },
+    "browser-tools": {
+      "type": "local",
+      "command": [
+        "/home/tmsss/.local/bin/browser-tools-wrapper.sh"
+      ],
+      "description": "Real-time browser console/network monitoring"
+    },
+    "shadcn-ui": {
+      "type": "local",
+      "command": [
+        "shadcn-mcp"
+      ],
+      "description": "shadcn/ui v4 component library — add, demo, theme, blocks"
+    },
+    "animate-ui": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "shadcn@latest",
+        "mcp",
+        "-c",
+        "/home/tmsss/.config/shadcn-animate"
+      ],
+      "description": "Animate UI (Motion + shadcn) — animated backgrounds, buttons, text effects"
+    },
+    "firecrawl": {
+      "type": "local",
+      "command": ["npx", "-y", "firecrawl-mcp"],
+      "environment": {
+        "FIRECRAWL_API_KEY": "<YOUR_FIRECRAWL_API_KEY>"
+      },
+      "description": "Firecrawl web scraping — crawl, scrape, map, extract, search with LLM"
+    },
+    "exa": {
+      "type": "local",
+      "command": ["npx", "-y", "exa-mcp-server"],
+      "environment": {
+        "EXA_API_KEY": "<YOUR_EXA_API_KEY>"
+      },
+      "description": "Exa web search API — semantic search with content extraction"
+    },
+    "tavily": {
+      "type": "local",
+      "command": ["npx", "-y", "tavily-mcp@latest"],
+      "environment": {
+        "TAVILY_API_KEY": "<YOUR_TAVILY_API_KEY>"
+      },
+      "description": "Tavily AI search — research-grade web search with extracted content"
+    },
+    "gsap": {
+      "type": "local",
+      "command": ["npx", "-y", "@vinhnguyen/gsap-mcp"],
+      "description": "GSAP animation expert — scroll animations, timeline, text effects"
+    }
+  }
+}
